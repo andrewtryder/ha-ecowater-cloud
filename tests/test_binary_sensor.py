@@ -14,7 +14,7 @@ from tests.conftest import MOCK_ENTRY_DATA
 @pytest.mark.asyncio
 async def test_binary_sensors(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test binary sensors setup and state."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     with patch(
         "custom_components.ecowater_cloud.AylaBackend", return_value=mock_ayla_backend
@@ -175,7 +175,7 @@ async def test_dynamic_binary_sensor_addition(
     hass: HomeAssistant, mock_ayla_backend
 ) -> None:
     """Test that new devices discovered after setup create new binary sensors."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     with patch(
         "custom_components.ecowater_cloud.AylaBackend", return_value=mock_ayla_backend

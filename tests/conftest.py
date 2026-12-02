@@ -203,8 +203,3 @@ def mock_ayla_backend() -> MagicMock:
     backend.async_list_devices = AsyncMock(return_value=[MOCK_SERIAL])
     return backend
 
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations for all tests."""
-    yield

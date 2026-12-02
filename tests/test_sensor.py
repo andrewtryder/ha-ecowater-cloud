@@ -13,7 +13,7 @@ from tests.conftest import MOCK_ENTRY_DATA
 @pytest.mark.asyncio
 async def test_all_sensors(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test all sensors setup and state."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     with patch(
         "custom_components.ecowater_cloud.AylaBackend", return_value=mock_ayla_backend
@@ -77,7 +77,7 @@ async def test_sensor_missing_capability(
     hass: HomeAssistant, mock_ayla_backend
 ) -> None:
     """Test sensors are not created if capability is missing."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     # Modify mock to remove water usage capability
     account_info = await mock_ayla_backend.async_get_all_device_data()
@@ -123,7 +123,7 @@ async def test_water_dashboard_eligibility(
 ) -> None:
     """Test that water usage sensors have the correct state class for energy dashboard."""
     from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     with patch(
         "custom_components.ecowater_cloud.AylaBackend", return_value=mock_ayla_backend
