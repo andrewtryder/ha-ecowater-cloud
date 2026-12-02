@@ -94,6 +94,7 @@ filterwarnings = [
     "error",
     # HA 2026.11 imports its aiohttp application subclass during pytest bootstrap.
     "ignore:^Inheritance class HomeAssistantApplication from web\\.Application is discouraged$:DeprecationWarning",
+    "ignore:'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16:DeprecationWarning:(backoff._decorator|backoff._async)",
     # HA internals occasionally emit ResourceWarning in tests
     "ignore::ResourceWarning",
 ]
