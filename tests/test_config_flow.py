@@ -129,7 +129,7 @@ async def test_form_user_no_devices(hass: HomeAssistant) -> None:
 @pytest.mark.asyncio
 async def test_duplicate_account(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test duplicate account is aborted."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     # Pre-create entry
     entry = MockConfigEntry(
@@ -173,7 +173,7 @@ async def test_duplicate_account(hass: HomeAssistant, mock_ayla_backend) -> None
 @pytest.mark.asyncio
 async def test_reauth_flow(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test the reauth flow."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=2,
@@ -229,7 +229,7 @@ async def test_reauth_flow(hass: HomeAssistant, mock_ayla_backend) -> None:
 @pytest.mark.asyncio
 async def test_options_flow(hass: HomeAssistant) -> None:
     """Test options flow."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=2,
@@ -269,7 +269,7 @@ async def test_options_flow(hass: HomeAssistant) -> None:
 @pytest.mark.asyncio
 async def test_reauth_confirm_exceptions(hass: HomeAssistant) -> None:
     """Test reauth confirm handles exceptions."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.ecowater_cloud.exceptions import (
         AuthenticationError,
@@ -338,7 +338,7 @@ async def test_form_user_rejects_eu_region(hass: HomeAssistant) -> None:
 async def test_reconfigure_flow(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test reconfigure moves a legacy EU entry to the North America server."""
     from homeassistant.config_entries import SOURCE_RECONFIGURE
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=2,
@@ -400,7 +400,7 @@ async def test_reconfigure_same_region_password(
 ) -> None:
     """Test reconfigure updates password when region is unchanged."""
     from homeassistant.config_entries import SOURCE_RECONFIGURE
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=2,
@@ -459,7 +459,7 @@ async def test_reconfigure_same_region_password(
 async def test_reconfigure_account_mismatch(hass: HomeAssistant) -> None:
     """Test reconfigure fails when switching account email."""
     from homeassistant.config_entries import SOURCE_RECONFIGURE
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -496,7 +496,7 @@ async def test_reconfigure_account_mismatch(hass: HomeAssistant) -> None:
 async def test_reconfigure_errors(hass: HomeAssistant) -> None:
     """Test reconfigure handles errors."""
     from homeassistant.config_entries import SOURCE_RECONFIGURE
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -536,7 +536,7 @@ async def test_reconfigure_errors(hass: HomeAssistant) -> None:
 async def test_reconfigure_duplicate(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test reconfigure duplicate account is aborted."""
     from homeassistant.config_entries import SOURCE_RECONFIGURE
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry1 = MockConfigEntry(
         domain=DOMAIN,

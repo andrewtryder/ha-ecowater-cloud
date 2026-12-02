@@ -17,3 +17,8 @@ updates:
       - "dependencies"
     cooldown:
       default-days: 7
+    groups:
+      home-assistant-stack:
+        patterns:
+          - "homeassistant"
+          - "pytest-homeassistant"

@@ -17,20 +17,15 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
-    "homeassistant>=2026.3.0",
+    "homeassistant==2026.11.3",
     "pytest>=8.3",
-    "pytest-homeassistant-custom-component>=0.13",
+    "pytest-homeassistant==2026.11.3",
     "pytest-asyncio>=0.24",
     "ruff>=0.9",
     "mypy>=1.14",
     "freezegun>=1.5",
     "pre-commit>=4.0",
 ]
-
-[tool.uv]
-# Temporary dev-only override: HA 2026.10.4 pins vulnerable Pillow 12.3.0.
-# Remove the Pillow override after the HA test stack upgrades to Pillow >=13.
-override-dependencies = ["cryptography>=50.0.0", "pillow>=13.0.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["custom_components"]
@@ -91,10 +86,15 @@ ignore_missing_imports = true
 # ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "--disable-socket --allow-unix-socket"
+addopts = "-p no:respx --disable-socket --allow-unix-socket"
 filterwarnings = [
     "error",
+    # HA 2026.11 imports its aiohttp application subclass during pytest bootstrap.
+    "ignore:^Inheritance class HomeAssistantApplication from web\\.Application is discouraged$:DeprecationWarning",
+    "ignore:'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16:DeprecationWarning:(backoff._decorator|backoff._async)",
     # HA internals occasionally emit ResourceWarning in tests
     "ignore::ResourceWarning",
 ]

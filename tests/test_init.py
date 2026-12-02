@@ -13,7 +13,7 @@ from tests.conftest import MOCK_ENTRY_DATA
 @pytest.mark.asyncio
 async def test_setup_and_unload_entry(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test setting up and unloading the integration."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     # Mock the backend creation in __init__
     with (
@@ -54,7 +54,7 @@ async def test_setup_and_unload_entry(hass: HomeAssistant, mock_ayla_backend) ->
 @pytest.mark.asyncio
 async def test_setup_unsupported_backend(hass: HomeAssistant) -> None:
     """Test setting up with an unsupported backend aborts gracefully."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=2,
@@ -79,7 +79,7 @@ async def test_setup_unsupported_backend(hass: HomeAssistant) -> None:
 @pytest.mark.asyncio
 async def test_migrate_entry(hass: HomeAssistant) -> None:
     """Test config entry migration."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=1,
@@ -115,7 +115,7 @@ async def test_migrate_entry(hass: HomeAssistant) -> None:
 @pytest.mark.asyncio
 async def test_migrate_entry_from_2_1(hass: HomeAssistant) -> None:
     """Test config entry migration from 2.1."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         version=2,
@@ -155,7 +155,7 @@ async def test_migrate_entry_from_2_1(hass: HomeAssistant) -> None:
 @pytest.mark.asyncio
 async def test_migrate_eu_entry_to_us(hass: HomeAssistant) -> None:
     """A stored EU entry is rewritten to the North America server."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.ecowater_cloud import async_migrate_entry
 
@@ -188,7 +188,7 @@ async def test_migrate_eu_entry_keeps_unique_id_on_conflict(
     hass: HomeAssistant,
 ) -> None:
     """An EU entry keeps its unique ID if a US entry already owns the account."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.ecowater_cloud import async_migrate_entry
 
@@ -229,7 +229,7 @@ async def test_migrate_eu_entry_keeps_unique_id_on_conflict(
 @pytest.mark.asyncio
 async def test_migrate_us_entry_to_2_4_is_unchanged(hass: HomeAssistant) -> None:
     """A 2.3 US entry only gets its minor version bumped."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.ecowater_cloud import async_migrate_entry
 

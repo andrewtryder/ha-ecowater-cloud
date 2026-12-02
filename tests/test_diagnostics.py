@@ -15,7 +15,7 @@ from tests.conftest import MOCK_ENTRY_DATA, MOCK_PASSWORD, MOCK_USERNAME
 @pytest.mark.asyncio
 async def test_diagnostics_redaction(hass: HomeAssistant, mock_ayla_backend) -> None:
     """Test that diagnostics properly redact sensitive information."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.ecowater_cloud import EcoWaterCloudConfigEntry
 
