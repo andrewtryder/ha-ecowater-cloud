@@ -202,4 +202,3 @@ def mock_ayla_backend() -> MagicMock:
     )
     backend.async_list_devices = AsyncMock(return_value=[MOCK_SERIAL])
     return backend
-
