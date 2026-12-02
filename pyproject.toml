@@ -92,6 +92,8 @@ testpaths = ["tests"]
 addopts = "-p no:respx --disable-socket --allow-unix-socket"
 filterwarnings = [
     "error",
+    # HA 2026.11 imports its aiohttp application subclass during pytest bootstrap.
+    "ignore:^Inheritance class HomeAssistantApplication from web\\.Application is discouraged$:DeprecationWarning",
     # HA internals occasionally emit ResourceWarning in tests
     "ignore::ResourceWarning",
 ]
