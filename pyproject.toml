@@ -28,7 +28,9 @@ dev = [
 ]
 
 [tool.uv]
-override-dependencies = ["cryptography>=50.0.0"]
+# Temporary dev-only override: HA 2026.10.4 pins vulnerable Pillow 12.3.0.
+# Remove the Pillow override after the HA test stack upgrades to Pillow >=13.
+override-dependencies = ["cryptography>=50.0.0", "pillow>=13.0.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["custom_components"]
