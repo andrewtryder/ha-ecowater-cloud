@@ -76,3 +76,5 @@ Contributors can use the probe described in [CONTRIBUTING.md](CONTRIBUTING.md#su
 ## Support and license
 
 Report reproducible issues on [GitHub](https://github.com/andrewtryder/ha-ecowater-cloud/issues). This community project is not an official EcoWater product. See the [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+If this integration is useful to you, you can support its development on [GitHub Sponsors](https://github.com/sponsors/andrewtryder) or [Ko-fi](https://ko-fi.com/andrewtryder).
