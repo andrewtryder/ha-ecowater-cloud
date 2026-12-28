@@ -6,6 +6,7 @@ See information from a compatible EcoWater water softener in Home Assistant, inc
 
 [![Latest release](https://img.shields.io/github/v/release/andrewtryder/ha-ecowater-cloud?style=flat-square)](https://github.com/andrewtryder/ha-ecowater-cloud/releases/latest)
 [![Validation on main](https://img.shields.io/github/actions/workflow/status/andrewtryder/ha-ecowater-cloud/validate.yml?branch=main&style=flat-square&label=validation)](https://github.com/andrewtryder/ha-ecowater-cloud/actions/workflows/validate.yml)
+[![HA compatibility on main](https://github.com/andrewtryder/ha-ecowater-cloud/actions/workflows/ha-smoketest.yml/badge.svg?branch=main&event=push)](https://github.com/andrewtryder/ha-ecowater-cloud/actions/workflows/ha-smoketest.yml)
 [![License](https://img.shields.io/github/license/andrewtryder/ha-ecowater-cloud?style=flat-square)](LICENSE)
 [![HACS custom integration](https://img.shields.io/badge/HACS-Custom-orange?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=andrewtryder&repository=ha-ecowater-cloud&category=integration)
 
